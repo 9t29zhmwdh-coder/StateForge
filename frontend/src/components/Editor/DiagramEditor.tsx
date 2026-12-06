@@ -1,8 +1,8 @@
-import { useEffect, useCallback, useState } from 'react'
+import { useEffect, useCallback } from 'react'
 import {
   ReactFlow, Background, Controls, MiniMap, Panel,
-  addEdge, applyNodeChanges, applyEdgeChanges,
-  type Node, type Edge, type OnConnect, type OnNodesChange, type OnEdgesChange,
+  addEdge, useNodesState, useEdgesState,
+  type Node, type Edge, type OnConnect,
 } from '@xyflow/react'
 import '@xyflow/react/dist/style.css'
 import { useMachineStore } from '../../stores/machineStore'
@@ -54,8 +54,8 @@ function edgeStyle(kind: string): React.CSSProperties {
 export function DiagramEditor() {
   const { active, graph, setGraph, updateMachine } = useMachineStore()
   const t = useT()
-  const [flowNodes, setFlowNodes] = useState<Node[]>([])
-  const [flowEdges, setFlowEdges] = useState<Edge[]>([])
+  const [flowNodes, setFlowNodes, onNodesChange] = useNodesState<Node>([])
+  const [flowEdges, setFlowEdges, onEdgesChange] = useEdgesState<Edge>([])
 
   useEffect(() => {
     if (!active) return
@@ -70,14 +70,6 @@ export function DiagramEditor() {
     setFlowEdges(toFlowEdges(graph.edges))
   }, [graph])
 
-  const onNodesChange: OnNodesChange = useCallback(
-    (changes) => setFlowNodes((nds) => applyNodeChanges(changes, nds)),
-    []
-  )
-  const onEdgesChange: OnEdgesChange = useCallback(
-    (changes) => setFlowEdges((eds) => applyEdgeChanges(changes, eds)),
-    []
-  )
   const onConnect: OnConnect = useCallback(
     (params) => setFlowEdges((eds) => addEdge(params, eds)),
     []
