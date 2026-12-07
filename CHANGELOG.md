@@ -6,7 +6,7 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.0.0/), [Semantic Vers
 
 ---
 
-## [1.4.11] - 2026-12-06
+## [1.4.11] - 2026-12-07
 
 ### Changed
 
