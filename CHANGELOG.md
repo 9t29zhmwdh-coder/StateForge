@@ -6,6 +6,16 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.0.0/), [Semantic Vers
 
 ---
 
+## [1.4.11] - 2026-12-07
+
+### Changed
+
+Dependency and CI updates merged since v1.4.10, each with green checks:
+
+- fix(deps): @xyflow/react 13 with the DiagramEditor adaptation (#128)
+
+---
+
 ## [1.4.10] - 2026-12-06
 
 ### Changed
